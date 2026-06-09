@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SYNTHEX AI — Advancing the Future</title>
+<meta name="description" content="SYNTHEX AI builds data-driven, future-focused intelligence that connects your business to what comes next." />
+<link rel="icon" type="image/png" href="logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cyan: #29c5f6;
+    --cyan-bright: #4ad8ff;
+    --violet: #8b5cf6;
+    --violet-bright: #a78bfa;
+    --charcoal: #0a0e17;
+    --charcoal-2: #0e1320;
+    --panel: #131a2a;
+    --silver: #c7d0dd;
+    --silver-dim: #8a94a6;
+    --white: #f3f7fc;
+    --border: rgba(140, 170, 220, 0.12);
+    --glow-cyan: rgba(41, 197, 246, 0.45);
+    --glow-violet: rgba(139, 92, 246, 0.40);
+    --header-font: 'Orbitron', sans-serif;
+    --body-font: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body-font);
+    background: var(--charcoal);
+    color: var(--silver);
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ambient animated background */
+  .bg-fx {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(41, 197, 246, 0.10), transparent 40%),
+      radial-gradient(circle at 80% 30%, rgba(139, 92, 246, 0.12), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(41, 197, 246, 0.06), transparent 50%),
+      var(--charcoal);
+  }
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(140, 170, 220, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140, 170, 220, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 80%);
+  }
+
+  .container { width: min(1180px, 92%); margin: 0 auto; }
+
+  /* ---------- NAV ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(10, 14, 23, 0.55);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { height: 42px; width: auto; filter: drop-shadow(0 0 10px var(--glow-cyan)); }
+  .brand .name {
+    font-family: var(--header-font);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 1.05rem;
+    color: var(--white);
+  }
+  .nav-links { display: flex; align-items: center; gap: 34px; }
+  .nav-links a {
+    color: var(--silver-dim);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan-bright); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--body-font);
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 11px 22px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.25s;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cyan), var(--violet));
+    color: #04101c;
+    box-shadow: 0 6px 24px var(--glow-cyan);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 34px var(--glow-cyan); }
+  .btn-ghost {
+    background: rgba(140, 170, 220, 0.06);
+    color: var(--white);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan-bright); }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; padding: 110px 0 90px; text-align: center; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(41, 197, 246, 0.07);
+    color: var(--cyan-bright);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .pill .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--cyan-bright);
+    box-shadow: 0 0 10px var(--cyan-bright);
+    animation: pulse 2s infinite;
+  }
+  .hero h1 {
+    font-family: var(--header-font);
+    font-weight: 800;
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
+    line-height: 1.08;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(120deg, var(--cyan-bright), var(--violet-bright));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p.sub {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--silver-dim);
+    max-width: 640px;
+    margin: 0 auto 40px;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+  .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.7s ease 0.3s both; }
+
+  .hero-glow {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, var(--glow-violet), transparent 60%);
+    filter: blur(40px);
+    z-index: -1;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* stat strip */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: clamp(28px, 6vw, 80px);
+    flex-wrap: wrap;
+    margin-top: 70px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.7s ease 0.4s both;
+  }
+  .stat .num {
+    font-family: var(--header-font);
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--white);
+  }
+  .stat .num span { color: var(--cyan-bright); }
+  .stat .label { font-size: 0.85rem; color: var(--silver-dim); letter-spacing: 0.5px; }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section { padding: 100px 0; }
+  .section-head { text-align: center; max-width: 640px; margin: 0 auto 64px; }
+  .eyebrow {
+    font-family: var(--header-font);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-head h2 {
+    font-family: var(--header-font);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-head p { color: var(--silver-dim); font-size: 1.05rem; }
+
+  /* ---------- FEATURES ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    position: relative;
+    background: linear-gradient(160deg, var(--panel), var(--charcoal-2));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 34px 30px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(41, 197, 246, 0.4);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.5), 0 0 30px rgba(41,197,246,0.08);
+  }
+  .card:hover::before { opacity: 1; }
+  .icon {
+    width: 54px; height: 54px;
+    display: grid; place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(41,197,246,0.18), rgba(139,92,246,0.18));
+    border: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+  .icon svg { width: 26px; height: 26px; stroke: var(--cyan-bright); fill: none; stroke-width: 1.8; }
+  .card h3 {
+    font-family: var(--header-font);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--white);
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+  }
+  .card p { color: var(--silver-dim); font-size: 0.96rem; }
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band {
+    position: relative;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 64px 40px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(41,197,246,0.12), transparent 50%),
+      radial-gradient(circle at 75% 80%, rgba(139,92,246,0.14), transparent 50%),
+      linear-gradient(160deg, var(--panel), var(--charcoal-2));
+    overflow: hidden;
+  }
+  .cta-band h2 {
+    font-family: var(--header-font);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .cta-band p { color: var(--silver-dim); max-width: 520px; margin: 0 auto 32px; font-size: 1.05rem; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 56px 0 36px;
+    margin-top: 40px;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 44px;
+  }
+  .foot-brand img { height: 40px; filter: drop-shadow(0 0 8px var(--glow-cyan)); margin-bottom: 16px; }
+  .foot-brand p { color: var(--silver-dim); font-size: 0.92rem; max-width: 280px; }
+  .foot-col h4 {
+    font-family: var(--header-font);
+    font-size: 0.82rem;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .foot-col a {
+    display: block;
+    color: var(--silver-dim);
+    text-decoration: none;
+    font-size: 0.92rem;
+    margin-bottom: 11px;
+    transition: color 0.2s;
+  }
+  .foot-col a:hover { color: var(--cyan-bright); }
+  .foot-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    color: var(--silver-dim);
+    font-size: 0.85rem;
+  }
+  .socials { display: flex; gap: 14px; }
+  .socials a {
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    color: var(--silver-dim);
+    transition: all 0.25s;
+  }
+  .socials a:hover { color: var(--cyan-bright); border-color: var(--cyan); transform: translateY(-2px); }
+  .socials svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* ---------- ANIMATIONS ---------- */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .foot-brand { grid-column: 1 / -1; }
+    .section { padding: 72px 0; }
+  }
+  @media (max-width: 520px) {
+    .foot-grid { grid-template-columns: 1fr; }
+    .hero { padding: 70px 0 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-fx"></div>
+<div class="bg-grid"></div>
+
+<!-- NAV -->
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">
+      <img src="logo.png" alt="SYNTHEX AI logo" />
+      <span class="name">SYNTHEX&nbsp;AI</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Platform</a>
+      <a href="#how">Solutions</a>
+      <a href="#cta">Pricing</a>
+      <a href="#">Docs</a>
+    </nav>
+    <a href="#cta" class="btn btn-primary">Request Access</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <span class="pill"><span class="dot"></span> Now in private beta · Advancing the future</span>
+    <h1>Intelligence that <span class="grad">connects</span><br />your data to what's next</h1>
+    <p class="sub">SYNTHEX AI turns raw, scattered data into real-time, future-focused decisions — a unified platform built for teams who refuse to be surprised by tomorrow.</p>
+    <div class="hero-cta">
+      <a href="#cta" class="btn btn-primary">Get Started Free →</a>
+      <a href="#features" class="btn btn-ghost">Explore the Platform</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">99.9<span>%</span></div><div class="label">Uptime SLA</div></div>
+      <div class="stat"><div class="num">12<span>ms</span></div><div class="label">Median Inference</div></div>
+      <div class="stat"><div class="num">200<span>+</span></div><div class="label">Data Connectors</div></div>
+      <div class="stat"><div class="num">SOC&nbsp;2</div><div class="label">Type II Compliant</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Platform</div>
+      <h2>Built on four principles</h2>
+      <p>Innovation, data, foresight, and connection — engineered into every layer of the SYNTHEX AI stack.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>Innovation Engine</h3>
+        <p>Self-improving models that adapt to your domain, surfacing patterns your team would take weeks to find — autonomously and continuously.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 2 4-6"/></svg>
+        </div>
+        <h3>Data-Driven Core</h3>
+        <p>Unify streams, warehouses, and APIs into one live source of truth. Every prediction is traceable back to the data that shaped it.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M16 2l4 4-4 4"/></svg>
+        </div>
+        <h3>Future-Focused Forecasts</h3>
+        <p>Move from reactive dashboards to predictive foresight. Model scenarios, simulate outcomes, and act before the moment arrives.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l8 0M7 8l4 8M17 8l-4 8"/></svg>
+        </div>
+        <h3>Seamless Connection</h3>
+        <p>200+ native connectors and an open API mean SYNTHEX plugs into your existing stack in minutes — not quarters.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS (lightweight, fits the feature theme) -->
+<section class="section" id="how" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">How it works</div>
+      <h2>From signal to decision in three steps</h2>
+    </div>
+    <div class="grid">
+      <div class="card reveal">
+        <h3 style="color:var(--cyan-bright);">01 — Connect</h3>
+        <p>Link your data sources securely. SYNTHEX ingests, cleans, and structures everything automatically.</p>
+      </div>
+      <div class="card reveal">
+        <h3 style="color:var(--cyan-bright);">02 — Synthesize</h3>
+        <p>Our models fuse your data into a living intelligence layer, learning the shape of your business in real time.</p>
+      </div>
+      <div class="card reveal">
+        <h3 style="color:var(--cyan-bright);">03 — Act</h3>
+        <p>Get clear, explainable recommendations and forecasts delivered where your team already works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" id="cta" style="padding-top:0;">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Ready to advance the future?</h2>
+      <p>Join the teams building tomorrow's decisions today. Request access to the SYNTHEX AI private beta.</p>
+      <div class="hero-cta">
+        <a href="#" class="btn btn-primary">Request Access →</a>
+        <a href="#" class="btn btn-ghost">Talk to Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="logo.png" alt="SYNTHEX AI logo" />
+        <p>Advancing the future with data-driven, future-focused intelligence that connects your business to what's next.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="#features">Platform</a>
+        <a href="#how">How it works</a>
+        <a href="#">Integrations</a>
+        <a href="#">Security</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Resources</h4>
+        <a href="#">Documentation</a>
+        <a href="#">API Reference</a>
+        <a href="#">Status</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 SYNTHEX AI. All rights reserved.</span>
+      <div class="socials">
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.1 9.4 12.5h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zM17.6 20.6h2L6.5 3.3H4.3z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+        <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
